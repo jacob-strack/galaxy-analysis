@@ -12,7 +12,7 @@ k = np.fft.rfftfreq(cube_edge, d = cell_width)
 #P(k) Gaussian with peak at k_peak
 k_peak = 1/(np.sqrt(3) * 2000 * 3.086e18 / 4.04446e24)
 sigma_k = 1/(np.sqrt(3) * 4000 * 3.086e18 / 4.04446e24)
-power_vals = np.exp(-0.5 * ((k - k_peak) / sigma_k)**2) 
+power_vals = np.exp(-0.5 * ((k - k_peak) / sigma_k)**2) / 2*np.pi*sigma
 power_vals[0] = 0.0
 
 #Sample Gaussians Add the power at the sampled wavenumbers
